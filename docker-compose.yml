@@ -1,0 +1,18 @@
+services:
+  # Frontend (Vite dev server)
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: sav5-web
+    ports:
+      - "5176:5173"     # Vite dev server (using 5176 to avoid conflict with other sav apps)
+    volumes:
+      - .:/app
+      - /app/node_modules
+    networks:
+      - gateway_net
+
+networks:
+  gateway_net:
+    external: true
